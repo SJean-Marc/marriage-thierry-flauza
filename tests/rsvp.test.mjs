@@ -70,7 +70,7 @@ describe("validerReponse", () => {
   });
 
   it("should_return_dessert_error_when_dessert_is_unknown", () => {
-    const reponse = { personnes: [personne("Thierry", { soiree: true }, { dessert: "chocolat" })] };
+    const reponse = { personnes: [personne("Thierry", { soiree: true }, { dessert: "pistache" })] };
     assert.deepEqual(validerReponse(reponse, ["soiree"]), ["erreur-dessert"]);
   });
 
@@ -101,7 +101,7 @@ describe("construireEnvoi", () => {
         personne(
           "  Thierry ",
           { mairie: true, religieux: true, soiree: true },
-          { vegetarien: { mercredi: true, jeudi: false }, dessert: "pistache" },
+          { vegetarien: { mercredi: true, jeudi: false }, dessert: "chocolat" },
         ),
         personne(
           "Flauza",
@@ -119,7 +119,7 @@ describe("construireEnvoi", () => {
           nom: "Thierry",
           presences: { mairie: true, religieux: true, soiree: true },
           vegetarien: { mercredi: true, jeudi: false },
-          dessert: "pistache",
+          dessert: "chocolat",
         },
         {
           nom: "Flauza",

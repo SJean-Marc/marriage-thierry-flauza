@@ -3,7 +3,7 @@
 // son menu (végétarien ou non) pour chaque jour, et son dessert pour la soirée.
 
 export const EVENEMENT_DESSERT = "soiree";
-export const DESSERTS = ["velvet", "pistache", "exotique"];
+export const DESSERTS = ["velvet", "chocolat", "exotique"];
 
 export function estPresenteQuelquePart(personne) {
   return Object.values(personne.presences).some((presente) => presente === true);

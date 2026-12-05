@@ -74,7 +74,7 @@ Date limite de réponse : **28 janvier 2027**.
   - nom et prénom ;
   - pour chaque événement, un choix segmenté « Présent | Absent » (deux boutons radio, « Présent » par défaut) ;
   - menu **par jour** : choix segmenté « Végétarien | Non végétarien » (« Non végétarien » par défaut), désactivé si la personne est absente à tous les événements du jour ;
-  - dessert pour la soirée (obligatoire si la personne y vient) : un bouton ouvre une fenêtre avec les 3 gâteaux en image (velvet fruits rouges, pistache fruits rouges, fruits exotiques) ; le choix s'affiche ensuite dans la carte avec un crayon pour le modifier. Images provisoires : `assets/img/dessert-*.svg`, à remplacer par de vraies photos.
+  - dessert pour la soirée (obligatoire si la personne y vient) : un bouton ouvre une fenêtre avec les 3 gâteaux en image (velvet fruits rouges, chocolat ganache, fruits exotiques) ; le choix s'affiche ensuite dans la carte avec un crayon pour le modifier. Images provisoires : `assets/img/dessert-*.svg`, à remplacer par de vraies photos.
 - Champs manquants (nom, dessert) encadrés en rouge, avec le focus sur le premier et un message d'erreur visible.
 - Envoi vers une **Google Sheet** via un **Google Apps Script** publié en application web (gratuit, aucun serveur à gérer).
 - Une ligne par personne dans la feuille : horodatage, identifiant de la réponse, version (A/B/C), langue, nom, Mairie, Menu 17/03, Religieux, Soirée, Menu 18/03, Dessert. Événements : « présent », « absent », ou vide si non invité ; menus : « végétarien », « non végétarien », ou vide si non invité ou absent ce jour-là.

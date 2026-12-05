@@ -120,7 +120,7 @@ const ENVOI_VALIDE = {
 };
 
 function invite(nom, autres = {}) {
-  return { nom, presences: TOUS_PRESENTS, vegetarien: NON_VEGETARIEN, dessert: "pistache", ...autres };
+  return { nom, presences: TOUS_PRESENTS, vegetarien: NON_VEGETARIEN, dessert: "chocolat", ...autres };
 }
 
 describe("doGet", () => {
@@ -237,7 +237,7 @@ describe("doPost", () => {
       code: "rLXUq7",
       personnes: [invite("Thierry", { presences: { soiree: true }, vegetarien: { jeudi: true } })],
     });
-    assert.equal(script.feuille.lignes[1].slice(5).join("|"), "|||présent|végétarien|Pistache fruits rouges");
+    assert.equal(script.feuille.lignes[1].slice(5).join("|"), "|||présent|végétarien|Chocolat ganache");
   });
 
   it("should_ignore_answers_sent_for_events_outside_the_invitation", () => {
@@ -357,7 +357,7 @@ describe("doPost", () => {
     assert.equal(feuille.lignes.length, 1500);
   });
 
-  const DESSERTS_INVALIDES = { absent: undefined, inconnu: "chocolat", prototype: "toString" };
+  const DESSERTS_INVALIDES = { absent: undefined, inconnu: "pistache", prototype: "toString" };
 
   for (const [cas, dessert] of Object.entries(DESSERTS_INVALIDES)) {
     it(`should_reject_dessert_when_${cas}_for_a_guest_at_the_reception`, () => {

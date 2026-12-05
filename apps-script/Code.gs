@@ -40,7 +40,7 @@ const EVENEMENT_DESSERT = "soiree";
 // Doit rester identique à DESSERTS (js/rsvp.js).
 const DESSERTS = {
   velvet: "Velvet fruits rouges",
-  pistache: "Pistache fruits rouges",
+  chocolat: "Chocolat ganache",
   exotique: "Fruits exotiques",
 };
 
