@@ -29,10 +29,7 @@ export const CONFIG = {
     jeudi: ["religieux", "soiree"],
   },
 
-  cagnotte: {
-    lydia: "https://lydia-app.com/", // PROVISOIRE : lien de la cagnotte Lydia
-    paypal: "https://www.paypal.me/", // PROVISOIRE : lien paypal.me
-  },
+  cagnotte: "https://www.onparticipe.fr/c/5O1bKSFY",
 
   contact: "flauza.thierry@gmail.com",
 

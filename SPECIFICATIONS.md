@@ -90,7 +90,7 @@ Date limite de réponse : **28 janvier 2027**.
 - Pas de captcha pour l'instant : à ajouter (Cloudflare Turnstile, vérifié par le script) seulement si du spam réel apparaît.
 
 ### 3.4 Cagnotte
-- Rubrique « Cagnotte » : boutons Lydia et PayPal (aucun numéro de téléphone affiché). Valeurs provisoires dans `js/config.js`.
+- Rubrique « Cagnotte » : un bouton « Participer à la cagnotte » vers la cagnotte On participe (`cagnotte` dans `js/config.js`). Aucun numéro de téléphone affiché.
 
 ### 3.5 Photos & vidéos (pCloud)
 - Un seul bouton « Déposer mes photos et vidéos » → lien de dépôt pCloud (*upload link*, `depotPhotos` dans `js/config.js`), sans compte nécessaire pour les invités.
@@ -127,7 +127,7 @@ Date limite de réponse : **28 janvier 2027**.
 
 ## 6. Points à valider
 - [x] Date de révélation des adresses : 01/01/2027 à 7 h (heure de Paris).
-- [x] Cagnotte : Lydia + PayPal (liens provisoires), numéro Wero retiré.
+- [x] Cagnotte : On participe (remplace Lydia et PayPal), numéro Wero retiré.
 - [x] Formulaire : réponse « nous ne pourrons pas venir » possible.
 - [ ] Formulaire : ajouter un téléphone ou un e-mail de contact, ou un message libre ?
 - [x] Faire-part : trois QR codes, un par version.

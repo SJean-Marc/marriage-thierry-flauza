@@ -43,7 +43,3 @@ Après une modification du script : **Déployer > Gérer les déploiements > Mod
 - Activer la validation en deux étapes sur le compte Google propriétaire.
 - Relire la feuille avant d'envoyer les chiffres au traiteur (l'historique des versions montre qui a modifié quoi).
 - Le script refuse les réponses à partir du 19/03/2027 (`DATE_FERMETURE`), au-delà de 30 envois par 10 minutes et de 1 500 lignes (voir l'en-tête de `apps-script/Code.gs`).
-
-## Valeurs provisoires à remplacer (`js/config.js`)
-
-- liens Lydia et PayPal.

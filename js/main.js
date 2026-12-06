@@ -505,8 +505,7 @@ function initialiserFormulaire() {
 // --- Cagnotte & photos ---
 
 function initialiserLiens() {
-  document.getElementById("lien-lydia").href = CONFIG.cagnotte.lydia;
-  document.getElementById("lien-paypal").href = CONFIG.cagnotte.paypal;
+  document.getElementById("lien-cagnotte").href = CONFIG.cagnotte;
   document.getElementById("lien-photos-deposer").href = CONFIG.depotPhotos;
 }
 

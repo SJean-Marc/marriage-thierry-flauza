@@ -65,9 +65,8 @@ export const TEXTES = {
     "erreur-ferme": "Le formulaire est fermé : les réponses ne sont plus acceptées.",
     "cagnotte-titre": "Cagnotte",
     "cagnotte-texte":
-      "Votre présence est notre plus beau cadeau. Si vous souhaitez participer à notre cagnotte, voici comment faire.",
-    "cagnotte-lydia": "Participer avec Lydia",
-    "cagnotte-paypal": "Participer avec PayPal",
+      "Votre présence est notre plus beau cadeau. Si vous souhaitez participer à notre cagnotte, c'est par ici.",
+    "cagnotte-participer": "Participer à la cagnotte",
     "photos-titre": "Photos & vidéos",
     "photos-texte": "Partagez avec nous les photos et vidéos que vous avez prises pendant le mariage.",
     "photos-deposer": "Déposer mes photos et vidéos",
@@ -132,9 +131,8 @@ export const TEXTES = {
     "erreur-ferme": "படிவம் மூடப்பட்டது: பதில்கள் இனி ஏற்கப்படாது.",
     "cagnotte-titre": "அன்பளிப்பு",
     "cagnotte-texte":
-      "உங்கள் வருகையே எங்களுக்குச் சிறந்த பரிசு. அன்பளிப்பு வழங்க விரும்பினால், கீழ்க்கண்ட வழிகளைப் பயன்படுத்தலாம்.",
-    "cagnotte-lydia": "Lydia மூலம் வழங்க",
-    "cagnotte-paypal": "PayPal மூலம் வழங்க",
+      "உங்கள் வருகையே எங்களுக்குச் சிறந்த பரிசு. அன்பளிப்பு வழங்க விரும்பினால், கீழே உள்ள இணைப்பைப் பயன்படுத்தலாம்.",
+    "cagnotte-participer": "அன்பளிப்பு வழங்க",
     "photos-titre": "புகைப்படங்கள் & காணொளிகள்",
     "photos-texte":
       "திருமணத்தில் நீங்கள் எடுத்த புகைப்படங்களையும் காணொளிகளையும் எங்களுடன் பகிருங்கள்.",
