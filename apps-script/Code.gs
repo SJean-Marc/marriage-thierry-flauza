@@ -7,7 +7,7 @@
 // - doGet  : fournit les lieux de la version d'invitation, seulement après la date de révélation.
 //
 // Propriétés du script (Paramètres du projet > Propriétés du script) :
-// - DATE_REVELATION : date au format AAAA-MM-JJ (heure de Paris), ex. 2027-03-01
+// - DATE_REVELATION : date et heure au format AAAA-MM-JJTHH:MM (heure de Paris, hiver), ex. 2027-01-01T07:00
 // - LIEUX           : JSON {"mairie": {"nom": "...", "adresse": "..."}, "religieux": {...}, "soiree": {...}}
 // Les lieux ne sont jamais publiés dans le dépôt GitHub.
 //
@@ -81,7 +81,9 @@ function doGet(e) {
 function lieuxPourVersion(version, maintenant) {
   const proprietes = PropertiesService.getScriptProperties();
   const dateRevelation = proprietes.getProperty("DATE_REVELATION");
-  if (!dateRevelation || maintenant < new Date(dateRevelation + "T00:00:00+01:00")) {
+  // Une date absente ou mal écrite garde les lieux cachés (Invalid Date fausserait la comparaison).
+  const revelation = new Date(dateRevelation + ":00+01:00");
+  if (!dateRevelation || isNaN(revelation.getTime()) || maintenant < revelation) {
     return { revealed: false, revealDate: dateRevelation || null };
   }
   const tousLesLieux = JSON.parse(proprietes.getProperty("LIEUX") || "{}");

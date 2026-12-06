@@ -1,5 +1,5 @@
 import { CONFIG } from "./config.js";
-import { formaterDate, langueInitiale, traduire } from "./i18n.js";
+import { formaterDate, formaterHeure, langueInitiale, traduire } from "./i18n.js";
 import { evenementVedette, evenementsDeLaVersion, joursDeLInvitation, lireInvitation } from "./invitation.js";
 import {
   DESSERTS,
@@ -104,7 +104,10 @@ function changerLangue(langue) {
 
 function texteLieuMasque() {
   if (etat.lieux?.revealDate) {
-    return t("lieu-revele-le", { date: formaterDate(etat.lieux.revealDate, etat.langue) });
+    return t("lieu-revele-le", {
+      date: formaterDate(etat.lieux.revealDate, etat.langue),
+      heure: formaterHeure(etat.lieux.revealDate, etat.langue),
+    });
   }
   return t("lieu-prochainement");
 }

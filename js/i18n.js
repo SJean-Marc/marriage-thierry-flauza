@@ -25,7 +25,7 @@ export const TEXTES = {
     "evt-soiree-date": "Jeudi 18 mars 2027",
     "evt-soiree-heure": "dès 19 h",
     "lieu-prochainement": "Lieu communiqué prochainement",
-    "lieu-revele-le": "Lieu communiqué le {date}",
+    "lieu-revele-le": "Lieu communiqué le {date} à {heure}",
     "lien-itineraire": "Itinéraire",
     "rsvp-titre": "Confirmer votre présence",
     "rsvp-limite": "Merci de confirmer votre présence avant le {date}.",
@@ -92,7 +92,7 @@ export const TEXTES = {
     "evt-soiree-date": "வியாழன், 18 மார்ச் 2027",
     "evt-soiree-heure": "மாலை 7 மணி முதல்",
     "lieu-prochainement": "இடம் விரைவில் அறிவிக்கப்படும்",
-    "lieu-revele-le": "இடம் {date} அன்று அறிவிக்கப்படும்",
+    "lieu-revele-le": "இடம் {date} அன்று {heure} மணிக்கு அறிவிக்கப்படும்",
     "lien-itineraire": "வழி",
     "rsvp-titre": "உங்கள் வருகையை உறுதிசெய்யுங்கள்",
     "rsvp-limite": "{date}-க்குள் உங்கள் வருகையை உறுதிசெய்யவும்.",
@@ -157,10 +157,21 @@ export function langueInitiale(langueMemorisee, langueDuLien = null) {
 }
 
 export function formaterDate(dateIso, langue) {
-  const [annee, mois, jour] = dateIso.split("-").map(Number);
+  const [annee, mois, jour] = dateIso.slice(0, 10).split("-").map(Number);
   return new Intl.DateTimeFormat(LOCALES[langue] ?? LOCALES[LANGUE_PAR_DEFAUT], {
     day: "numeric",
     month: "long",
     year: "numeric",
   }).format(new Date(annee, mois - 1, jour));
+}
+
+// Heure d'une date « AAAA-MM-JJTHH:MM » : « 7 h » ou « 7 h 30 » en français, « 7 » ou « 7:30 » en tamoul
+// (le texte tamoul ajoute « மணிக்கு »).
+export function formaterHeure(dateHeureIso, langue) {
+  const [heures, minutes] = dateHeureIso.slice(11, 16).split(":");
+  const h = Number(heures);
+  if (langue === "ta") {
+    return minutes === "00" ? `${h}` : `${h}:${minutes}`;
+  }
+  return minutes === "00" ? `${h} h` : `${h} h ${minutes}`;
 }

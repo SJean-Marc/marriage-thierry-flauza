@@ -60,7 +60,7 @@ Date limite de réponse : **28 janvier 2027**.
 
 ### 3.2 Programme & lieux
 - Programme (date, heure, nom de l'événement) toujours visible pour les événements de la version.
-- **Lieux (nom et adresse) masqués jusqu'à une date de révélation** (à définir). Avant cette date, le site affiche par exemple « Adresse communiquée le JJ/MM/AAAA ».
+- **Lieux (nom et adresse) masqués jusqu'à une date et heure de révélation** (1er janvier 2027 à 7 h, heure de Paris). Avant, le site affiche « Lieu communiqué le 1 janvier 2027 à 7 h ».
 - Les adresses **ne figurent pas dans le code du site** : elles sont fournies par le script Google (voir 3.3) uniquement après la date de révélation, sinon on pourrait les lire dans le code source de la page.
 - Après la révélation : adresse complète, liens Google Maps et Waze.
 
@@ -126,7 +126,7 @@ Date limite de réponse : **28 janvier 2027**.
 **Recommandation** : RIB / Wero (aucun frais). Option : ajouter un lien Lydia/Sumeria pour les invités qui préfèrent payer par carte.
 
 ## 6. Points à valider
-- [ ] Date de révélation des adresses (provisoire : 01/03/2027).
+- [x] Date de révélation des adresses : 01/01/2027 à 7 h (heure de Paris).
 - [x] Cagnotte : Lydia + PayPal (liens provisoires), numéro Wero retiré.
 - [x] Formulaire : réponse « nous ne pourrons pas venir » possible.
 - [ ] Formulaire : ajouter un téléphone ou un e-mail de contact, ou un message libre ?

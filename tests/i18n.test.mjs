@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { TEXTES, formaterDate, langueInitiale, traduire } from "../js/i18n.js";
+import { TEXTES, formaterDate, formaterHeure, langueInitiale, traduire } from "../js/i18n.js";
 
 describe("TEXTES", () => {
   it("should_define_the_same_keys_in_french_and_tamil", () => {
@@ -65,7 +65,29 @@ describe("formaterDate", () => {
     assert.match(formaterDate("2027-01-28", "ta"), /ஜனவரி/);
   });
 
+  it("should_format_only_the_date_of_a_date_with_time", () => {
+    assert.equal(formaterDate("2027-01-01T07:00", "fr"), "1 janvier 2027");
+  });
+
   it("should_format_date_in_french_when_language_is_unknown", () => {
     assert.equal(formaterDate("2027-03-01", "en"), "1 mars 2027");
+  });
+});
+
+describe("formaterHeure", () => {
+  it("should_format_whole_hour_in_french", () => {
+    assert.equal(formaterHeure("2027-01-01T07:00", "fr"), "7 h");
+  });
+
+  it("should_format_hour_with_minutes_in_french", () => {
+    assert.equal(formaterHeure("2027-01-01T19:30", "fr"), "19 h 30");
+  });
+
+  it("should_format_whole_hour_in_tamil", () => {
+    assert.equal(formaterHeure("2027-01-01T07:00", "ta"), "7");
+  });
+
+  it("should_format_hour_with_minutes_in_tamil", () => {
+    assert.equal(formaterHeure("2027-01-01T07:30", "ta"), "7:30");
   });
 });

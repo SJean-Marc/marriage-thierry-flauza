@@ -29,7 +29,7 @@ node --test --experimental-test-coverage tests/
 
 1. Créer une Google Sheet, puis **Extensions > Apps Script**.
 2. Coller le contenu de `apps-script/Code.gs`.
-3. **Paramètres du projet > Propriétés du script** : ajouter `DATE_REVELATION` et `LIEUX` (valeurs dans `apps-script/lieux.local.json`, fichier local non publié ; `LIEUX` se colle en JSON sur une ligne).
+3. **Paramètres du projet > Propriétés du script** : ajouter `DATE_REVELATION` (format `2027-01-01T07:00`, heure de Paris) et `LIEUX` (valeurs dans `apps-script/lieux.local.json`, fichier local non publié ; `LIEUX` se colle en JSON sur une ligne).
 4. **Déployer > Nouveau déploiement > Application web** : exécuter en tant que « Moi », accès « Tout le monde ».
 5. Copier l'URL `https://script.google.com/macros/s/…/exec` dans `urlScript` de `js/config.js`.
 
@@ -46,5 +46,4 @@ Après une modification du script : **Déployer > Gérer les déploiements > Mod
 
 ## Valeurs provisoires à remplacer (`js/config.js`)
 
-- liens Lydia et PayPal ;
-- date de révélation des lieux (propriété du script).
+- liens Lydia et PayPal.

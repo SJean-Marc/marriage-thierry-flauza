@@ -142,11 +142,11 @@ describe("doGet", () => {
 
   it("should_hide_places_before_reveal_date", () => {
     const { contexte } = creerScript({
-      proprietes: { DATE_REVELATION: "2999-01-01", LIEUX: JSON.stringify(LIEUX) },
+      proprietes: { DATE_REVELATION: "2999-01-01T07:00", LIEUX: JSON.stringify(LIEUX) },
     });
     assert.deepEqual(json(contexte.doGet({ parameter: { action: "lieux", i: "rLXUq7" } })), {
       revealed: false,
-      revealDate: "2999-01-01",
+      revealDate: "2999-01-01T07:00",
     });
   });
 });
@@ -158,38 +158,45 @@ describe("lieuxPourVersion", () => {
     assert.deepEqual(resultat, { revealed: false, revealDate: null });
   });
 
-  it("should_hide_places_one_minute_before_midnight_paris_time", () => {
+  it("should_hide_places_when_reveal_date_has_no_time", () => {
     const { contexte } = creerScript({
-      proprietes: { DATE_REVELATION: "2027-03-01", LIEUX: JSON.stringify(LIEUX) },
+      proprietes: { DATE_REVELATION: "2027-01-01", LIEUX: JSON.stringify(LIEUX) },
     });
-    const resultat = contexte.lieuxPourVersion("A", new Date("2027-02-28T22:59:00Z"));
+    assert.equal(contexte.lieuxPourVersion("A", new Date("2027-06-01")).revealed, false);
+  });
+
+  it("should_hide_places_one_minute_before_reveal_time_paris_time", () => {
+    const { contexte } = creerScript({
+      proprietes: { DATE_REVELATION: "2027-01-01T07:00", LIEUX: JSON.stringify(LIEUX) },
+    });
+    const resultat = contexte.lieuxPourVersion("A", new Date("2027-01-01T05:59:00Z"));
     assert.equal(resultat.revealed, false);
   });
 
   it("should_return_only_places_of_the_version_from_reveal_date", () => {
     const { contexte } = creerScript({
-      proprietes: { DATE_REVELATION: "2027-03-01", LIEUX: JSON.stringify(LIEUX) },
+      proprietes: { DATE_REVELATION: "2027-01-01T07:00", LIEUX: JSON.stringify(LIEUX) },
     });
     const resultat = JSON.parse(
-      JSON.stringify(contexte.lieuxPourVersion("B", new Date("2027-02-28T23:00:00Z"))),
+      JSON.stringify(contexte.lieuxPourVersion("B", new Date("2027-01-01T06:00:00Z"))),
     );
     assert.deepEqual(resultat, {
       revealed: true,
-      revealDate: "2027-03-01",
+      revealDate: "2027-01-01T07:00",
       lieux: { religieux: LIEUX.religieux, soiree: LIEUX.soiree },
     });
   });
 
   it("should_skip_places_missing_from_properties", () => {
     const { contexte } = creerScript({
-      proprietes: { DATE_REVELATION: "2027-03-01", LIEUX: JSON.stringify({ soiree: LIEUX.soiree }) },
+      proprietes: { DATE_REVELATION: "2027-01-01T07:00", LIEUX: JSON.stringify({ soiree: LIEUX.soiree }) },
     });
     const resultat = JSON.parse(JSON.stringify(contexte.lieuxPourVersion("A", new Date("2027-03-02"))));
     assert.deepEqual(resultat.lieux, { soiree: LIEUX.soiree });
   });
 
   it("should_return_no_places_when_places_property_is_not_set", () => {
-    const { contexte } = creerScript({ proprietes: { DATE_REVELATION: "2027-03-01" } });
+    const { contexte } = creerScript({ proprietes: { DATE_REVELATION: "2027-01-01T07:00" } });
     const resultat = JSON.parse(JSON.stringify(contexte.lieuxPourVersion("C", new Date("2027-03-02"))));
     assert.deepEqual(resultat.lieux, {});
   });
